@@ -1,6 +1,5 @@
 import { useState } from "react";
-
-const TAGS = ["업무", "개인", "약속"];
+import { TAGS } from "./tags";
 
 const EventForm = ({ editing, onAdd, onUpdate }) => {
     const [title, setTitle] = useState(editing ? editing.title : "");
@@ -23,8 +22,8 @@ const EventForm = ({ editing, onAdd, onUpdate }) => {
             <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} />
             <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
             <select value={tag} onChange={(e) => setTag(e.target.value)}>
-                {TAGS.map((name) => (
-                    <option key={name} value={name}>{name}</option>
+                {TAGS.map((item) => (
+                    <option key={item.name} value={item.name}>{item.name}</option>
                 ))}
             </select>
             <button type="submit">{editing ? "변경" : "추가"}</button>

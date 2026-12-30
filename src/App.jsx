@@ -7,6 +7,13 @@ const App = () => {
     { id: 1, title: "회의", date: "2026-12-09", tag: "업무", memo: "" },    
   ]);
   const [editing, setEditing] = useState(null);
+  const [selectedTag, setSelectedTag] = useState("전체");
+  const [keyword, setKeyword] = useState("");
+
+  const visibleEvents = events.filter(() => {
+    const tagMatches = selectedTag === "전체" || events.tag === selectedTag;
+    // const keywordMatches = 
+  });
   
   const handleAdd = (newEvent) => {
     setEvents(

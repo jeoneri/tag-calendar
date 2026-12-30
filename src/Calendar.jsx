@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { TAGS } from "./tags"
 
 const DAYS = ["일", "월", "화", "수", "목", "금", "토"];
 
@@ -84,13 +85,17 @@ const Calendar = ({ events, onDelete, onEdit }) => {
                         <div key={index} className="cell">
                             {cell}
                             {holiday && <p>{holiday.localName}</p>}
-                            {dayEvents.map((item) =>
-                                <div key={item.id}>
-                                    <p>{item.title}</p>
-                                    <button onClick={() => onDelete(item.id)}>삭제</button>
-                                    <button onClick={() => onEdit(item)}>수정</button>
-                                </div>
-                            )}
+                            {dayEvents.map((item) => {
+                                const tag = TAGS.find((tagItem) => tagItem.name === item.tag);
+
+                                return (
+                                    <div key={item.id}>
+                                        <p style={{ backgroundColor: tag?.color }}>{item.title}</p>
+                                        <button onClick={() => onDelete(item.id)}>삭제</button>
+                                        <button onClick={() => onEdit(item)}>수정</button>
+                                    </div>
+                                );
+                            })}
                         </div>
                     );
                 })}
