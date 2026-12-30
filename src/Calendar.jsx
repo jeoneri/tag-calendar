@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 const DAYS = ["일", "월", "화", "수", "목", "금", "토"];
 
-const Calendar = () => {
+const Calendar = ({ events, onDelete, onEdit }) => {
     const today = new Date();
     const [year, setYear] = useState(today.getFullYear());
     const [month, setMonth] = useState(today.getMonth() + 1);
@@ -30,12 +30,9 @@ const Calendar = () => {
             }
         };
         load();
-        
-        console.log(year, "effect 실행");
 
         return () => {
             ignore = true;
-            console.log(year, "정리");
         };
     }, [year]);
 
@@ -81,11 +78,19 @@ const Calendar = () => {
                     // 9 -> "09"로 만들어 "2026-12-09" 모양으로 맞추기
                     const dateText = `${year}-${String(month).padStart(2, "0")}-${String(cell).padStart(2, "0")}`;
                     const holiday = holidays.find((item) => item.date === dateText);
+                    const dayEvents = events.filter((item) => item.date === dateText);
 
                     return (
                         <div key={index} className="cell">
                             {cell}
                             {holiday && <p>{holiday.localName}</p>}
+                            {dayEvents.map((item) =>
+                                <div key={item.id}>
+                                    <p>{item.title}</p>
+                                    <button onClick={() => onDelete(item.id)}>삭제</button>
+                                    <button onClick={() => onEdit(item)}>수정</button>
+                                </div>
+                            )}
                         </div>
                     );
                 })}
